@@ -353,7 +353,7 @@
   }
 
   function initEmail() {
-    const parts = ['georgedwood', '@', 'live', '.', 'co.uk'];
+    const parts = ['gw360', '@', 'cam', '.', 'ac.uk'];
     const address = parts.join('');
     const contactEmail = document.getElementById('contact-email');
     if (contactEmail) contactEmail.href = 'mailto:' + address;
