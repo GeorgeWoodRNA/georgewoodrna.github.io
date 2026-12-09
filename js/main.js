@@ -46,21 +46,56 @@
     }
   }
 
+  // Publication type for the filter: theses by status, reviews marked with
+  // "type": "review" in papers.json, everything else a research article.
+  function pubType(paper) {
+    if ((paper.status || '').toLowerCase() === 'thesis') return 'thesis';
+    return (paper.type || '').toLowerCase() === 'review' ? 'review' : 'research';
+  }
+
+  // Year: newest first. Citations: most cited first, then newest.
+  // Ties in either mode: first-author papers first.
+  function comparePubs(mode, a, b) {
+    if (mode === 'citations' && b.cites !== a.cites) return b.cites - a.cites;
+    if (b.year !== a.year) return b.year - a.year;
+    return (b.first ? 1 : 0) - (a.first ? 1 : 0);
+  }
+
+  // The row above the list that holds the sort toggle (and the type filter)
+  function pubToolbar(list) {
+    let bar = list.previousElementSibling;
+    if (!bar || !bar.classList.contains('pub-toolbar')) {
+      bar = document.createElement('div');
+      bar.className = 'pub-toolbar';
+      list.before(bar);
+    }
+    return bar;
+  }
+
+  function initPubSort(list) {
+    const group = document.createElement('div');
+    group.className = 'pub-sort';
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', 'Sort publications');
+    group.innerHTML = `<span class="pub-sort-label">Sort by</span>
+      <button type="button" class="pub-chip" data-sort="year" aria-pressed="true">Year</button>
+      <button type="button" class="pub-chip" data-sort="citations" aria-pressed="false">Citations</button>`;
+    pubToolbar(list).append(group);
+
+    const read = (item) => ({ year: +item.dataset.year, cites: +item.dataset.cites, first: item.dataset.first === '1' });
+    group.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-sort]');
+      if (!button || button.getAttribute('aria-pressed') === 'true') return;
+      group.querySelectorAll('[data-sort]').forEach((option) => {
+        option.setAttribute('aria-pressed', String(option === button));
+      });
+      const items = [...list.querySelectorAll('.pub-item')];
+      items.sort((a, b) => comparePubs(button.dataset.sort, read(a), read(b)));
+      list.append(...items);   // moves the existing nodes: badges and open abstracts are kept
+    });
+  }
+
   function renderPapers(papers, citationMap) {
-    const statusRank = {
-      in_press: 0,
-      published: 1,
-      accepted: 2,
-      under_review: 3,
-      preprint: 4,
-      thesis: 1   // sort with published work, by year
-    };
-
-    const getStatusRank = (paper) => {
-      const status = (paper.status || 'published').toLowerCase();
-      return statusRank[status] ?? 99;
-    };
-
     const getYearValue = (paper) => {
       if (typeof paper.year === 'number') return paper.year;
       if (typeof paper.year === 'string') {
@@ -70,16 +105,11 @@
       return 0;
     };
 
-    const sorted = [...papers].sort((a, b) => {
-      const statusA = getStatusRank(a);
-      const statusB = getStatusRank(b);
-      if (statusA !== statusB) return statusA - statusB;
-
-      const yearA = getYearValue(a);
-      const yearB = getYearValue(b);
-      if (yearB !== yearA) return yearB - yearA;
-      return (b.firstAuthor ? 1 : 0) - (a.firstAuthor ? 1 : 0);
-    });
+    // rendered in year order; initPubSort reorders the items in place
+    const citations = (paper) => (citationMap && paper.doi && citationMap[paper.doi]) || 0;
+    const sorted = [...papers].sort((a, b) => comparePubs('year',
+      { year: getYearValue(a), cites: citations(a), first: !!a.firstAuthor },
+      { year: getYearValue(b), cites: citations(b), first: !!b.firstAuthor }));
 
     return sorted.map((paper, index) => {
       const doiUrl = paper.doi ? `https://doi.org/${paper.doi}` : null;
@@ -134,7 +164,7 @@
       const abstractMarkup = paper.abstract ? `<div class="pub-abstract" id="${abstractId}">${paper.abstract}</div>` : '';
 
       return `
-        <div class="pub-item${paper.abstract ? ' has-abstract' : ''}">
+        <div class="pub-item${paper.abstract ? ' has-abstract' : ''}" data-type="${pubType(paper)}" data-year="${getYearValue(paper)}" data-cites="${citations(paper)}" data-first="${paper.firstAuthor ? 1 : 0}">
           <span class="pub-year">${paper.year}</span>
           <div class="pub-content">
             <div class="pub-title">${titleHtml}</div>
@@ -219,9 +249,12 @@
       renderHighlightedWork(papers || []);
       initHighlightedCarousel();
 
-      list.innerHTML = renderPapers(papers || []);
+      const citationMap = await loadCitations(papers || []);
+      list.innerHTML = renderPapers(papers || [], citationMap);
       // content changed section heights: re-check which section is under the nav
       window.dispatchEvent(new Event('resize'));
+      initPubSort(list);
+      initPubFilter(list, papers || []);
       initPubAbstracts(list);
       loadDimensionsWhenNear(list);
     } catch (error) {
@@ -230,6 +263,25 @@
         list.innerHTML = '<div class="pub-loading">Unable to load publications data.</div>';
       }
     }
+  }
+
+  // Citation counts from Dimensions (the same source as the badges), used to
+  // order publications. Gives up after 2.5 s so the list never waits long;
+  // papers without a count sort as 0.
+  async function loadCitations(papers) {
+    const map = {};
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    await Promise.all(papers.filter((paper) => paper.doi).map((paper) =>
+      fetch(`https://metrics-api.dimensions.ai/doi/${paper.doi}`, { signal: controller.signal })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((data) => {
+          if (data && typeof data.times_cited === 'number') map[paper.doi] = data.times_cited;
+        })
+        .catch(() => {})
+    ));
+    clearTimeout(timer);
+    return map;
   }
 
   // Phones (<=600px): career descriptions are hidden; tapping an entry shows
@@ -275,6 +327,39 @@
 
     sync();
     mq.addEventListener('change', sync);
+  }
+
+  // Filter by type (research articles / reviews). Only shown once there is
+  // more than one type to choose between; theses appear under "All" only.
+  function initPubFilter(list, papers) {
+    const types = new Set(papers.map(pubType).filter((type) => type !== 'thesis'));
+    if (types.size < 2) return;
+
+    const options = [
+      ['all', 'All'],
+      ['research', 'Research articles'],
+      ['review', 'Reviews'],
+    ];
+    const bar = document.createElement('div');
+    bar.className = 'pub-filter';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Filter publications');
+    bar.innerHTML = options.map(([value, label]) =>
+      `<button type="button" class="pub-chip" data-filter="${value}" aria-pressed="${value === 'all'}">${label}</button>`
+    ).join('');
+    pubToolbar(list).prepend(bar);
+
+    bar.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-filter]');
+      if (!button) return;
+      const filter = button.dataset.filter;
+      bar.querySelectorAll('[data-filter]').forEach((option) => {
+        option.setAttribute('aria-pressed', String(option === button));
+      });
+      list.querySelectorAll('.pub-item').forEach((item) => {
+        item.hidden = filter !== 'all' && item.dataset.type !== filter;
+      });
+    });
   }
 
   // Abstracts preview on hover (desktop) and stay open once an item is

@@ -556,6 +556,61 @@ section {
   flex-direction: column;
 }
 
+.pub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: -0.5rem;
+}
+
+/* type filter (left) appears only when there are reviews as well as research
+   articles; sort toggle sits on the right */
+.pub-filter,
+.pub-sort {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pub-sort {
+  margin-left: auto;
+}
+
+.pub-sort-label {
+  margin-right: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--moss);
+}
+
+.pub-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.85rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--moss);
+  background: none;
+  border: 1px solid rgba(71,106,85,0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.pub-chip:hover {
+  background: rgba(122,167,138,0.1);
+}
+
+.pub-chip[aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--forest);
+  border-color: var(--forest);
+}
+
 .pub-loading {
   padding: 3rem 0;
   font-size: 0.95rem;
