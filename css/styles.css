@@ -573,25 +573,11 @@ section {
   margin: 0;
 }
 
-.pub-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.5rem;
-  margin-top: -0.5rem;
-}
-
-/* type filter (left) appears only when there are reviews as well as research
-   articles; sort toggle sits on the right */
-.pub-filter,
 .pub-sort {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-}
-
-.pub-sort {
   margin-left: auto;
 }
 
@@ -625,6 +611,85 @@ section {
   color: var(--paper);
   background: var(--forest);
   border-color: var(--forest);
+}
+
+/* type filter: funnel icon after the sort chips, opening a small menu.
+   Only rendered when there are reviews as well as research articles. */
+.pub-filter {
+  position: relative;
+  margin-left: -1rem;   /* sit closer to the sort chips than the row gap */
+}
+
+.pub-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--moss);
+  background: none;
+  border: 1px solid rgba(71,106,85,0.35);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.pub-filter-toggle svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.pub-filter-toggle:hover {
+  background: rgba(122,167,138,0.1);
+}
+
+.pub-filter-toggle.active {
+  color: var(--paper);
+  background: var(--forest);
+  border-color: var(--forest);
+}
+
+.pub-filter-toggle.active svg {
+  fill: currentColor;
+}
+
+.pub-filter-menu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 11rem;
+  padding: 0.35rem;
+  background: var(--paper);
+  border: 1px solid rgba(15,31,22,0.12);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(15,31,22,0.12);
+}
+
+.pub-filter-menu button {
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  color: var(--forest);
+  background: none;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.pub-filter-menu button:hover {
+  background: rgba(122,167,138,0.12);
+}
+
+.pub-filter-menu button[aria-pressed="true"] {
+  font-weight: 600;
 }
 
 .pub-loading {

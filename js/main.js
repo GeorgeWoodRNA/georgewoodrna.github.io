@@ -61,18 +61,6 @@
     return (b.first ? 1 : 0) - (a.first ? 1 : 0);
   }
 
-  // The row above the list that holds the type filter (the sort toggle sits
-  // in the heading row, .pub-head)
-  function pubToolbar(list) {
-    let bar = list.previousElementSibling;
-    if (!bar || !bar.classList.contains('pub-toolbar')) {
-      bar = document.createElement('div');
-      bar.className = 'pub-toolbar';
-      list.before(bar);
-    }
-    return bar;
-  }
-
   function initPubSort(list) {
     const group = document.createElement('div');
     group.className = 'pub-sort';
@@ -81,8 +69,7 @@
     group.innerHTML = `<span class="pub-sort-label">Sort by</span>
       <button type="button" class="pub-chip" data-sort="year" aria-pressed="true">Year</button>
       <button type="button" class="pub-chip" data-sort="citations" aria-pressed="false">Citations</button>`;
-    const head = list.parentElement.querySelector('.pub-head');
-    (head || pubToolbar(list)).append(group);
+    list.parentElement.querySelector('.pub-head').append(group);
 
     const read = (item) => ({ year: +item.dataset.year, cites: +item.dataset.cites, first: item.dataset.first === '1' });
     group.addEventListener('click', (event) => {
@@ -331,8 +318,9 @@
     mq.addEventListener('change', sync);
   }
 
-  // Filter by type (research articles / reviews). Only shown once there is
-  // more than one type to choose between; theses appear under "All" only.
+  // Filter by type (research articles / reviews): a funnel icon at the end of
+  // the heading row that opens a small menu. Only shown once there is more
+  // than one type to choose between; theses appear under "All" only.
   function initPubFilter(list, papers) {
     const types = new Set(papers.map(pubType).filter((type) => type !== 'thesis'));
     if (types.size < 2) return;
@@ -342,27 +330,53 @@
       ['research', 'Research articles'],
       ['review', 'Reviews'],
     ];
-    const bar = document.createElement('div');
-    bar.className = 'pub-filter';
-    bar.setAttribute('role', 'group');
-    bar.setAttribute('aria-label', 'Filter publications');
-    bar.innerHTML = options.map(([value, label]) =>
-      `<button type="button" class="pub-chip" data-filter="${value}" aria-pressed="${value === 'all'}">${label}</button>`
-    ).join('');
-    pubToolbar(list).prepend(bar);
+    const wrap = document.createElement('div');
+    wrap.className = 'pub-filter';
+    wrap.innerHTML = `
+      <button type="button" class="pub-filter-toggle" aria-label="Filter publications" aria-expanded="false" aria-controls="pub-filter-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8.5V19l-4 2v-7.5z"/></svg>
+      </button>
+      <div class="pub-filter-menu" id="pub-filter-menu" role="group" aria-label="Show" hidden>
+        ${options.map(([value, label]) =>
+          `<button type="button" data-filter="${value}" aria-pressed="${value === 'all'}">${label}</button>`
+        ).join('')}
+      </div>`;
+    list.parentElement.querySelector('.pub-head').append(wrap);
 
-    bar.addEventListener('click', (event) => {
+    const toggle = wrap.querySelector('.pub-filter-toggle');
+    const menu = wrap.querySelector('.pub-filter-menu');
+    const setOpen = (open) => {
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+
+    toggle.addEventListener('click', () => setOpen(menu.hidden));
+    document.addEventListener('click', (event) => {
+      if (!wrap.contains(event.target)) setOpen(false);
+    });
+    wrap.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    menu.addEventListener('click', (event) => {
       const button = event.target.closest('[data-filter]');
       if (!button) return;
       const filter = button.dataset.filter;
-      bar.querySelectorAll('[data-filter]').forEach((option) => {
+      menu.querySelectorAll('[data-filter]').forEach((option) => {
         option.setAttribute('aria-pressed', String(option === button));
       });
+      toggle.classList.toggle('active', filter !== 'all');   // filled icon while filtered
       list.querySelectorAll('.pub-item').forEach((item) => {
         item.hidden = filter !== 'all' && item.dataset.type !== filter;
       });
+      setOpen(false);
+      toggle.focus();
     });
   }
+
 
   // Abstracts preview on hover (desktop) and stay open once an item is
   // clicked or tapped; clicking again closes. The "Abstract" button is the
