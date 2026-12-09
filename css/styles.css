@@ -658,8 +658,9 @@ section {
   border-color: var(--forest);
 }
 
-.pub-filter-toggle.active svg {
-  fill: currentColor;
+.pub-filter-toggle.active svg,
+.pub-filter-toggle[aria-expanded="true"] svg {
+  fill: currentColor;   /* filled while the menu is open, and while filtered */
 }
 
 .pub-filter-menu {
