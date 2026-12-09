@@ -61,7 +61,8 @@
     return (b.first ? 1 : 0) - (a.first ? 1 : 0);
   }
 
-  // The row above the list that holds the sort toggle (and the type filter)
+  // The row above the list that holds the type filter (the sort toggle sits
+  // in the heading row, .pub-head)
   function pubToolbar(list) {
     let bar = list.previousElementSibling;
     if (!bar || !bar.classList.contains('pub-toolbar')) {
@@ -80,7 +81,8 @@
     group.innerHTML = `<span class="pub-sort-label">Sort by</span>
       <button type="button" class="pub-chip" data-sort="year" aria-pressed="true">Year</button>
       <button type="button" class="pub-chip" data-sort="citations" aria-pressed="false">Citations</button>`;
-    pubToolbar(list).append(group);
+    const head = list.parentElement.querySelector('.pub-head');
+    (head || pubToolbar(list)).append(group);
 
     const read = (item) => ({ year: +item.dataset.year, cites: +item.dataset.cites, first: item.dataset.first === '1' });
     group.addEventListener('click', (event) => {

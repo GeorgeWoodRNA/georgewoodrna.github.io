@@ -556,11 +556,27 @@ section {
   flex-direction: column;
 }
 
-.pub-toolbar {
+/* "Publications" heading with the sort toggle on the right, like the
+   "Selected work" row in the hero */
+.pub-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.pub-head .section-label {
+  position: relative;
+  top: 0.13em;          /* optical: centre the letters, not the line box, on the chips */
+  margin: 0;
+}
+
+.pub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem 1.5rem;
   margin-top: -0.5rem;
 }
