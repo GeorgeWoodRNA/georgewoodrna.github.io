@@ -46,12 +46,13 @@
     }
   }
 
-  // What the work is, from "type" in papers.json: research | review | thesis
-  // (missing or unknown counts as research). Publication stage is separate:
-  // "status" = published | in_press | accepted | under_review | preprint.
+  // What the work is, from "type" in papers.json: research | review | methods |
+  // thesis (missing or unknown counts as research). Publication stage is
+  // separate: "status" = published | in_press | accepted | under_review | preprint.
+  const PUB_TYPES = ['research', 'review', 'methods', 'thesis'];
   function pubType(paper) {
     const type = (paper.type || '').toLowerCase();
-    return type === 'review' || type === 'thesis' ? type : 'research';
+    return PUB_TYPES.includes(type) ? type : 'research';
   }
 
   // Year: newest first. Citations: most cited first, then newest.
@@ -318,18 +319,16 @@
     mq.addEventListener('change', sync);
   }
 
-  // Filter by type (research articles / reviews): a funnel icon at the end of
-  // the heading row that opens a small menu. Only shown once there is more
-  // than one type to choose between; theses appear under "All" only.
+  // Filter by type (research articles / reviews / methods): a funnel icon at
+  // the end of the heading row that opens a small menu listing only the types
+  // present. Only shown once there is more than one type to choose between;
+  // theses appear under "All" only.
   function initPubFilter(list, papers) {
     const types = new Set(papers.map(pubType).filter((type) => type !== 'thesis'));
     if (types.size < 2) return;
 
-    const options = [
-      ['all', 'All'],
-      ['research', 'Research articles'],
-      ['review', 'Reviews'],
-    ];
+    const labels = { research: 'Research articles', review: 'Reviews', methods: 'Methods' };
+    const options = [['all', 'All'], ...Object.keys(labels).filter((type) => types.has(type)).map((type) => [type, labels[type]])];
     const wrap = document.createElement('div');
     wrap.className = 'pub-filter';
     wrap.innerHTML = `
