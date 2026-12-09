@@ -46,11 +46,12 @@
     }
   }
 
-  // Publication type for the filter: theses by status, reviews marked with
-  // "type": "review" in papers.json, everything else a research article.
+  // What the work is, from "type" in papers.json: research | review | thesis
+  // (missing or unknown counts as research). Publication stage is separate:
+  // "status" = published | in_press | accepted | under_review | preprint.
   function pubType(paper) {
-    if ((paper.status || '').toLowerCase() === 'thesis') return 'thesis';
-    return (paper.type || '').toLowerCase() === 'review' ? 'review' : 'research';
+    const type = (paper.type || '').toLowerCase();
+    return type === 'review' || type === 'thesis' ? type : 'research';
   }
 
   // Year: newest first. Citations: most cited first, then newest.
@@ -107,8 +108,7 @@
       const isUnderReview = status === 'under_review';
       const isInPress = status === 'in_press';
       const isAccepted = status === 'accepted';
-      const isThesis = status === 'thesis';
-      const isPublished = status === 'published' || isInPress || isAccepted;
+      const isThesis = pubType(paper) === 'thesis';
 
       let metaHtml = '';
       if (paper.doi) {
