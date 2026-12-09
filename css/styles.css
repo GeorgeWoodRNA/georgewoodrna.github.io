@@ -830,7 +830,8 @@ section {
 
 .tag-preprint,
 .tag-in-press,
-.tag-accepted {
+.tag-accepted,
+.tag-type {
   color: var(--moss);
   border: 1px solid rgba(71,106,85,0.35);
 }

@@ -121,6 +121,9 @@
 
       let tags = '';
       if (paper.firstAuthor) tags += '<span class="pub-tag tag-first">First author</span>';
+      // research articles are the default and stay unlabelled; theses get their own tag below
+      const typeLabels = { review: 'Review', methods: 'Methods' };
+      if (typeLabels[pubType(paper)]) tags += `<span class="pub-tag tag-type">${typeLabels[pubType(paper)]}</span>`;
       if (isUnderReview) {
         tags += '<span class="pub-tag tag-review">Under review</span>';
         if (preprintUrl) tags += `<a href="${preprintUrl}" target="_blank" class="pub-tag tag-preprint">Link to preprint</a>`;
