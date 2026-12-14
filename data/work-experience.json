@@ -4,49 +4,49 @@
       "dates": "2026 –<br>Present",
       "role": "Bioinformatician",
       "org": "Crossley Lab, Cancer Research UK Cambridge Institute",
-      "logo": "images/logos/crukci.png",
+      "logo": "images/logos/crukci.webp",
       "desc": "Analysing sequencing data to understand the biology, immunogenicity and cellular consequences of RNA:DNA hybrids. Building scalable workflows for new sequencing technologies and working closely with experimental scientists."
     },
         {
       "dates": "2023 –<br>2026",
       "role": "Postdoctoral Research Associate",
       "org": "Chung Lab, Dept of Pathology, University of Cambridge",
-      "logo": "images/logos/camuni.png",
+      "logo": "images/logos/camuni.webp",
       "desc": "Characterised host and viral <em>cis</em>-acting RNA elements, including those that drive programmed ribosomal frameshifting, and built reporter assays to test drugs that target non-canonical translation. Integrated transcriptomic, translatomic and proteomic data to uncover gene regulation during infection in mammals and plants."
     },
     {
       "dates": "2019 –<br>2023",
       "role": "PhD Student",
       "org": "Chung Lab, Dept of Pathology, University of Cambridge",
-      "logo": "images/logos/camuni.png",
+      "logo": "images/logos/camuni.webp",
       "desc": "Studied how macrophages reshape transcription and translation during <em>Salmonella</em> and <em>Listeria</em> infection, including the contribution of the SPI-1 injectisome and responses specific to stages of the bacterial life cycle. Found regulatory programmes shared by, and unique to, these two highly divergent intracellular pathogens."
     },
     {
       "dates": "2019",
       "role": "Research Intern",
       "org": "Diagnostics for the Real World, Little Chesterford, UK",
-      "logo": "images/logos/drw.png",
+      "logo": "images/logos/drw.webp",
       "desc": "Supported the development, testing and regulatory compliance of automated point-of-care molecular diagnostics to detect infectious disease in resource-limited settings."
     },
     {
       "dates": "2018",
       "role": "MSci Researcher",
       "org": "Mata Lab, Dept of Biochemistry, University of Cambridge",
-      "logo": "images/logos/camuni.png",
+      "logo": "images/logos/camuni.webp",
       "desc": "Characterised translational regulation of the transcription factor <em>fil1</em> in <em>S. pombe</em> during the amino acid starvation response."
     },
     {
       "dates": "2016",
       "role": "BA Researcher",
       "org": "Mott & Owen Lab, Dept of Biochemistry, University of Cambridge",
-      "logo": "images/logos/camuni.png",
+      "logo": "images/logos/camuni.webp",
       "desc": "Purified and biophysically characterised the HR1c domains of human PRK1 and PRK3 to investigate their structure and protein–protein interactions."
     },
     {
       "dates": "2015",
       "role": "Visiting Summer Researcher",
       "org": "Markowetz Lab, Cancer Research UK Cambridge Institute",
-      "logo": "images/logos/crukci.png",
+      "logo": "images/logos/crukci.webp",
       "desc": "Awarded a Bill Willetts and Mays Wild Long Vacation bursary for a computational project supervised by Dr Andrew Holding. Built a ChIP-seq analysis pipeline with a novel spike-in normalisation method."
     }
   ],
@@ -55,13 +55,13 @@
       "dates": "2019 –<br>2023",
       "role": "PhD, Pathology",
       "org": "University of Cambridge",
-      "logo": "images/logos/camuni.png"
+      "logo": "images/logos/camuni.webp"
     },
     {
       "dates": "2013 –<br>2018",
       "role": "BA (Hons) & MSci,<br>Natural Sciences",
       "org": "University of Cambridge",
-      "logo": "images/logos/camuni.png"
+      "logo": "images/logos/camuni.webp"
     }
   ]
 }
