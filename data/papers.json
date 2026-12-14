@@ -106,6 +106,7 @@
     "title": "Gene expression during the host−bacteria interaction",
     "authors": "<strong>George Wood</strong>",
     "journal": "PhD thesis, University of Cambridge",
-    "year": 2023
+    "year": 2023,
+    "abstract": "Infection reshapes gene expression in both host and pathogen, reflecting an arms race in which the host tries to detect and counter the invader while the pathogen tries to evade it. The transcriptional response to bacterial infection is well studied, but translation, which allows faster and more dynamic regulation and is strongly modulated under stress, is not. This thesis examines how macrophage transcription and translation change during infection with two very different intracellular bacteria, the Gram-negative <em>Salmonella</em> Typhimurium and the Gram-positive <em>Listeria monocytogenes</em>, to separate general responses from those driven by specific bacterial features or life-cycle stages. Using host TLR4 mutants and bacterial invasion mutants, I uncouple TLR4-specific changes in transcription and translation during <em>Salmonella</em> infection. For <em>Listeria</em>, which escapes the vacuole into the host cytoplasm, I use mutants that stall at different life-cycle stages to tie transcriptional and translational responses to each stage, revealing the temporal dynamics of the response and linking it to the host machinery that detects the bacteria."
   }
 ]
