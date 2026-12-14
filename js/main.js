@@ -7,9 +7,9 @@
 
   function logoForItem(item) {
     const org = (item.org || '').toLowerCase();
-    if (org.includes('diagnostics for the real world')) return 'images/logos/drw.png';
-    if (org.includes('cancer research uk') || org.includes('cruk')) return 'images/logos/crukci.png';
-    if (org.includes('university of cambridge')) return 'images/logos/camuni.png';
+    if (org.includes('diagnostics for the real world')) return 'images/logos/drw.webp';
+    if (org.includes('cancer research uk') || org.includes('cruk')) return 'images/logos/crukci.webp';
+    if (org.includes('university of cambridge')) return 'images/logos/camuni.webp';
     return null;
   }
 
@@ -207,13 +207,13 @@
       const readLink = readUrl ? `<a class="highlight-card-link" href="${readUrl}" target="_blank">Read paper</a>` : '';
 
       return `
-        <article class="highlight-card swiper-slide">
+        <div class="highlight-card swiper-slide">
           ${imageMarkup}
           <div class="highlight-card-title">${titleHtml}</div>
           <div class="highlight-card-authors">${authorsText}<br><em>${paper.journal}</em>, ${paper.year}</div>
           ${summaryMarkup}
           ${readLink}
-        </article>`;
+        </div>`;
     }).join('');
 
     row.innerHTML = rowHtml;
@@ -246,6 +246,9 @@
       list.innerHTML = renderPapers(papers || [], citationMap);
       // content changed section heights: re-check which section is under the nav
       window.dispatchEvent(new Event('resize'));
+      // show the "* Equal contribution" note only if a listed paper uses it
+      const note = document.getElementById('pub-note');
+      if (note) note.hidden = !(papers || []).some((paper) => (paper.authors || '').includes('*'));
       initPubSort(list);
       initPubFilter(list, papers || []);
       initPubAbstracts(list);
@@ -265,7 +268,8 @@
     const map = {};
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 2500);
-    await Promise.all(papers.filter((paper) => paper.doi).map((paper) =>
+    // theses aren't indexed by Dimensions (the lookup would 404)
+    await Promise.all(papers.filter((paper) => paper.doi && pubType(paper) !== 'thesis').map((paper) =>
       fetch(`https://metrics-api.dimensions.ai/doi/${paper.doi}`, { signal: controller.signal })
         .then((response) => (response.ok ? response.json() : null))
         .then((data) => {

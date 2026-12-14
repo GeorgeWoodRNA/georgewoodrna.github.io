@@ -12,7 +12,7 @@
     "tags": ["highlighted"],
     "summary": "Demonstrates that <em>Salmonella</em> inhibits the transcriptional response to TLR4 activation, but not the translational response, in a SPI-1-dependent manner.",
     "abstract": "Changes in gene expression during bacterial infection are the combined result of altered transcription and translation, with the latter comparatively understudied. Gram-negative bacteria rapidly trigger cytokine gene transcription in macrophages through the activation of pathogen associated molecular pattern receptors, for example the detection of <em>Salmonella</em> lipopolysaccharide (LPS) from the bacterial cell envelope by Toll-like receptor 4 (TLR4). Here, through time-resolved parallel translatomic and transcriptomic profiling, we now show temporal TLR4-specific translational upregulation of cell signalling proteins in macrophages induced by <em>Salmonella</em>. While transcriptional upregulation of these genes is dampened through the activity of the <em>Salmonella</em> SPI-1 type three secretion system, a robust translational response remains. These data reveal an important host–pathogen translational regulatory network that modifies the innate immune response of macrophages to infection.",
-    "graphicalAbstract": "images/graphical_abstract/iScience_2026.jpeg"
+    "graphicalAbstract": "images/graphical_abstract/iScience_2026-1000.webp"
   },
   {
     "doi": "10.1038/s41467-025-64744-w",
@@ -27,7 +27,7 @@
     "tags": ["highlighted"],
     "summary": "Demonstrates how <em>Salmonella</em> uses its SPI-1 injectisome to hijack host macrophage translation, increasing the expression of anti-inflammatory transcription factors.",
     "abstract": "During bacterial infection both the host cell and its invader must rapidly divert resources to synthesize specific proteins. For the host, these factors may be needed for innate immune responses, including programmed cell death, and in the bacteria newly synthesized proteins may include survival factors that counteract host defences. <em>Salmonella</em> is an important bacterial pathogen that invades and multiplies within host cells. It is well established that epithelial cell invasion is dependent upon the <em>Salmonella</em> pathogenicity island 1 (SPI-1) type III injectisome, a biological needle that penetrates host cells and injects effectors that promote bacterial internalization. However, the importance of the SPI-1 injectisome in infection of professional phagocytes such as macrophages, the predominant host cell type supporting systemic infection, is less clear. Through time-resolved parallel transcriptomic and translatomic studies of macrophage infection, we reveal SPI-1 injectisome-dependent infection of macrophages triggers rapid translation of transcription factors, including Early Growth Response 1 (EGR1). Despite EGR1’s short half-life, its swift synthesis, driven by untranslated regions of its mRNA, is sufficient to inhibit the transcription of pro-inflammatory genes; this restrains inflammation and macrophage death which would otherwise abort systemic infection. This demonstrates the importance of translational activation in host–pathogen dynamics during bacterial infection.",
-    "graphicalAbstract": "images/graphical_abstract/NatComms_2025.webp"
+    "graphicalAbstract": "images/graphical_abstract/NatComms_2025-1000.webp"
   },
   {
     "doi": "10.1016/j.jmb.2025.169371",
@@ -42,7 +42,7 @@
     "tags": ["highlighted"],
     "summary": "Describes an improved RNA-based dual-fluorescence reporter system and its utility in visualising the dynamics of translation recoding in real time within live cells.",
     "abstract": "Translational recoding events, such as programmed ribosomal frameshifting (PRF), are critical regulatory processes that enable the production of multiple proteins from a single mRNA transcript in a finely tuned manner. PRF plays a pivotal role in the gene expression of many viruses, making it an attractive therapeutic target. While the cis-acting elements that drive many recoding events are well-characterised, the impact of the cellular environment on these elements remains poorly understood. To address this gap, we developed an RNA-based dual-fluorescence reporter system that enables real-time monitoring of translational recoding events across a wide range of cell types, including physiologically relevant cell types. This system permits for the quantification of the kinetics of in-trans modulation of frameshift efficiency, providing crucial insights into how cellular context influences recoding events. We validated the system’s ability to accurately monitor the frameshift efficiency of signals from SARS-CoV-2, HIV-1 and the human gene <em>PEG10</em> in live cells, revealing striking differences in frameshift efficiency between cell types, specific to each frameshift cassette. Importantly, this platform offers a robust foundation for large-scale drug screening in physiologically relevant cell types. It not only facilitates the identification of compounds that modulate translational recoding but also enables the assessment of drug entry and activity across different cell types. This dual capability is essential for evaluating the potential efficacy of therapeutic candidates and ensuring that drug effects are accurately measured in biologically meaningful contexts.",
-    "graphicalAbstract": "images/graphical_abstract/JMB_2025.jpg"
+    "graphicalAbstract": "images/graphical_abstract/JMB_2025-1000.webp"
   },
   {
     "doi": "10.1126/sciimmunol.adq3066",
@@ -67,7 +67,7 @@
     "journal": "Cell Reports",
     "year": 2025,
     "abstract":"Appropriate cellular recognition of viruses is essential for the generation of an effective innate and adaptive immune response. Viral sensors and their downstream signaling components thus provide a crucial first line of host defense. Many of them exhibit subcellular relocalization upon activation, resulting in the expression of interferon and antiviral genes. To comprehensively identify signaling factors, we analyzed protein relocalization on a global scale during viral infection. cAMP-responsive element-binding protein (CREB)-regulated transcription coactivators 2 and 3 (CRTC2/3) exhibited early cytoplasmic-to-nuclear translocation upon infection with multiple viruses in diverse cell types. This movement was dependent on mitochondrial antiviral signaling protein (MAVS), cyclo-oxygenase proteins, and protein kinase A. A key effect of CRTC2/3 translocation is transcription of the fibro-inflammatory cytokine interleukin (IL)-11. This may be important clinically in viral infections associated with fibrosis, including SARS-CoV-2. Nuclear translocation of CRTC2/3 is, therefore, identified as an important pathway in the context of viral infection.",
-    "graphicalAbstract": "images/graphical_abstract/CellRep_2025.jpg",
+    "graphicalAbstract": "images/graphical_abstract/CellRep_2025-1000.webp",
     "tags": ["highlighted"],
     "summary": "Details a novel regulatory pathway controlling IL-11 production, dependent on CRTC2 and CRTC3 relocalisation to the nucleus during viral infection."
 

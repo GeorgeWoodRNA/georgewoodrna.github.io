@@ -356,12 +356,14 @@ h1 {
 
 /* The row runs past the content column to the screen edge (header crops it),
    so the next card peeks in without a fade. */
+/* min-height reserves roughly a card's height before the cards load (they come
+   from papers.json), so the sections below don't jump down when they appear */
 .highlighted-work-frame {
+  min-height: 35rem;
   flex: 1 1 auto;
   display: flex;
   width: calc(100% + var(--gutter));
   min-width: 0;
-  min-height: 0;
   margin-right: calc(-1 * var(--gutter));
   overflow: hidden;
   touch-action: pan-y;
@@ -711,6 +713,13 @@ section {
 
 .pub-filter-menu button[aria-pressed="true"] {
   font-weight: 600;
+}
+
+/* footnote under the list, shown only when a paper has equal-contribution authors */
+.pub-note {
+  margin-top: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--moss);
 }
 
 .pub-loading {
