@@ -261,6 +261,21 @@ h1 {
   max-width: 36rem;
 }
 
+/* lab and institute links: quiet clay underline on the dark hero */
+.hero-bio a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(224,147,122,0.6);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.hero-bio a:hover {
+  color: var(--paper);
+  text-decoration-color: var(--clay);
+}
+
 .hero-interests {
   list-style: none;
   display: grid;
