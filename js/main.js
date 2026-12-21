@@ -91,7 +91,8 @@
       if (typeof paper.year === 'number') return paper.year;
       if (typeof paper.year === 'string') {
         const match = paper.year.match(/(\d{4})/);
-        return match ? Number(match[1]) : 0;
+        // a year with no digits (e.g. "In press") is not out yet: newest of all
+        return match ? Number(match[1]) : 9999;
       }
       return 0;
     };
