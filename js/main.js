@@ -55,9 +55,17 @@
     return PUB_TYPES.includes(type) ? type : 'research';
   }
 
-  // Year: newest first. Citations: most cited first, then newest.
+  // Not yet peer reviewed: listed below the published work in the year sort.
+  const isPreprint = (paper) => ['under_review', 'preprint'].includes(paper.status);
+
+  // The one filter group a paper belongs to: preprints go only under "Preprints",
+  // whatever their type; everything else under its type.
+  const pubGroup = (paper) => (isPreprint(paper) ? 'preprint' : pubType(paper));
+
+  // Year: preprints last, then newest first. Citations: most cited first, then newest.
   // Ties in either mode: first-author papers first.
   function comparePubs(mode, a, b) {
+    if (mode === 'year' && a.pre !== b.pre) return a.pre ? 1 : -1;
     if (mode === 'citations' && b.cites !== a.cites) return b.cites - a.cites;
     if (b.year !== a.year) return b.year - a.year;
     return (b.first ? 1 : 0) - (a.first ? 1 : 0);
@@ -73,7 +81,7 @@
       <button type="button" class="pub-chip" data-sort="citations" aria-pressed="false">Citations</button>`;
     list.parentElement.querySelector('.pub-head').append(group);
 
-    const read = (item) => ({ year: +item.dataset.year, cites: +item.dataset.cites, first: item.dataset.first === '1' });
+    const read = (item) => ({ year: +item.dataset.year, cites: +item.dataset.cites, first: item.dataset.first === '1', pre: item.dataset.pre === '1' });
     group.addEventListener('click', (event) => {
       const button = event.target.closest('[data-sort]');
       if (!button || button.getAttribute('aria-pressed') === 'true') return;
@@ -100,8 +108,8 @@
     // rendered in year order; initPubSort reorders the items in place
     const citations = (paper) => (citationMap && paper.doi && citationMap[paper.doi]) || 0;
     const sorted = [...papers].sort((a, b) => comparePubs('year',
-      { year: getYearValue(a), cites: citations(a), first: !!a.firstAuthor },
-      { year: getYearValue(b), cites: citations(b), first: !!b.firstAuthor }));
+      { year: getYearValue(a), cites: citations(a), first: !!a.firstAuthor, pre: isPreprint(a) },
+      { year: getYearValue(b), cites: citations(b), first: !!b.firstAuthor, pre: isPreprint(b) }));
 
     return sorted.map((paper, index) => {
       const doiUrl = paper.doi ? `https://doi.org/${paper.doi}` : null;
@@ -158,7 +166,7 @@
       const abstractMarkup = paper.abstract ? `<div class="pub-abstract" id="${abstractId}">${paper.abstract}</div>` : '';
 
       return `
-        <div class="pub-item${paper.abstract ? ' has-abstract' : ''}" data-type="${pubType(paper)}" data-year="${getYearValue(paper)}" data-cites="${citations(paper)}" data-first="${paper.firstAuthor ? 1 : 0}">
+        <div class="pub-item${paper.abstract ? ' has-abstract' : ''}" data-type="${pubGroup(paper)}" data-year="${getYearValue(paper)}" data-cites="${citations(paper)}" data-first="${paper.firstAuthor ? 1 : 0}" data-pre="${isPreprint(paper) ? 1 : 0}">
           <span class="pub-year">${paper.year}</span>
           <div class="pub-content">
             <div class="pub-title">${titleHtml}</div>
@@ -327,15 +335,15 @@
     mq.addEventListener('change', sync);
   }
 
-  // Filter by type (research articles / reviews / methods): a funnel icon at
-  // the end of the heading row that opens a small menu listing only the types
-  // present. Only shown once there is more than one type to choose between;
-  // theses appear under "All" only.
+  // Filter by group (research articles / reviews / methods / preprints): a funnel
+  // icon at the end of the heading row that opens a small menu listing only the
+  // groups present. Only shown once there is more than one group to choose
+  // between; theses appear under "All" only.
   function initPubFilter(list, papers) {
-    const types = new Set(papers.map(pubType).filter((type) => type !== 'thesis'));
+    const types = new Set(papers.map(pubGroup).filter((type) => type !== 'thesis'));
     if (types.size < 2) return;
 
-    const labels = { research: 'Research articles', review: 'Reviews', methods: 'Methods' };
+    const labels = { research: 'Research articles', review: 'Reviews', methods: 'Methods', preprint: 'Preprints' };
     const options = [['all', 'All'], ...Object.keys(labels).filter((type) => types.has(type)).map((type) => [type, labels[type]])];
     const wrap = document.createElement('div');
     wrap.className = 'pub-filter';
