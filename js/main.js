@@ -91,6 +91,7 @@
       const items = [...list.querySelectorAll('.pub-item')];
       items.sort((a, b) => comparePubs(button.dataset.sort, read(a), read(b)));
       list.append(...items);   // moves the existing nodes: badges and open abstracts are kept
+      updatePubVisibility(list);   // the first few in the new order are the ones shown
     });
   }
 
@@ -260,6 +261,7 @@
       if (note) note.hidden = !(papers || []).some((paper) => (paper.authors || '').includes('*'));
       initPubSort(list);
       initPubFilter(list, papers || []);
+      initPubMore(list);
       initPubAbstracts(list);
       loadDimensionsWhenNear(list);
     } catch (error) {
@@ -335,6 +337,63 @@
     mq.addEventListener('change', sync);
   }
 
+  // Long lists: show the matching entries in blocks of PUB_BLOCK (in the current
+  // sort order). Below them, side by side: "Show more" (the next block; only while
+  // more than a block is hidden, else it would equal "Show all") and "Show all
+  // N publications" (whenever any are hidden). How many are shown is kept across
+  // sorting and filtering. The one place that
+  // decides which items are hidden, so sorting, filtering and expanding all agree.
+  const PUB_BLOCK = 15;
+  // what "Show all N …" counts: the filtered category, or everything
+  const PUB_NOUNS = { all: 'publications', research: 'research articles', review: 'reviews', methods: 'methods papers', preprint: 'preprints' };
+
+  function updatePubVisibility(list) {
+    const filter = list.dataset.filter || 'all';
+    const items = [...list.querySelectorAll('.pub-item')];
+    const matching = items.filter((item) => filter === 'all' || item.dataset.type === filter);
+    const shown = Number(list.dataset.shown) || PUB_BLOCK;
+    const remaining = matching.length - shown;
+    items.forEach((item) => { item.hidden = true; });
+    matching.forEach((item, index) => { item.hidden = index >= shown; });
+
+    const more = list.parentElement.querySelector('.pub-more');
+    if (more) {
+      more.hidden = remaining <= 0;
+      more.querySelector('[data-more="block"]').hidden = remaining <= PUB_BLOCK;
+      more.querySelector('[data-more="all"]').textContent = `Show all ${matching.length} ${PUB_NOUNS[filter] || PUB_NOUNS.all}`;
+    }
+    // section height changed: re-check which section is under the nav
+    window.dispatchEvent(new Event('resize'));
+  }
+
+  function initPubMore(list) {
+    const more = document.createElement('div');
+    more.className = 'pub-more';
+    more.innerHTML = `<button type="button" class="pub-chip" data-more="block">Show more</button>
+      <button type="button" class="pub-chip" data-more="all"></button>`;
+    list.after(more);
+    more.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-more]');
+      if (!button) return;
+      const wasHidden = [...list.querySelectorAll('.pub-item[hidden]')];
+      list.dataset.shown = button.dataset.more === 'all'
+        ? 'Infinity'
+        : (Number(list.dataset.shown) || PUB_BLOCK) + PUB_BLOCK;
+      updatePubVisibility(list);
+      // keep keyboard focus in the list: move it to the first newly shown entry
+      const firstShown = wasHidden.find((item) => !item.hidden);
+      if (firstShown) {
+        let target = firstShown.querySelector('a, button');
+        if (!target) {   // no link or abstract button: focus the entry itself
+          firstShown.tabIndex = -1;
+          target = firstShown;
+        }
+        target.focus({ preventScroll: true });
+      }
+    });
+    updatePubVisibility(list);
+  }
+
   // Filter by group (research articles / reviews / methods / preprints): a funnel
   // icon at the end of the heading row that opens a small menu listing only the
   // groups present. Only shown once there is more than one group to choose
@@ -384,9 +443,8 @@
         option.setAttribute('aria-pressed', String(option === button));
       });
       toggle.classList.toggle('active', filter !== 'all');   // filled icon while filtered
-      list.querySelectorAll('.pub-item').forEach((item) => {
-        item.hidden = filter !== 'all' && item.dataset.type !== filter;
-      });
+      list.dataset.filter = filter;
+      updatePubVisibility(list);
       setOpen(false);
       toggle.focus();
     });

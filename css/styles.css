@@ -723,6 +723,15 @@ section {
   color: var(--moss);
 }
 
+/* "Show more" / "Show all" under a long list (only shown past 15 entries) */
+.pub-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
 .pub-loading {
   padding: 3rem 0;
   font-size: 0.95rem;
