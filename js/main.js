@@ -338,12 +338,14 @@
   }
 
   // Long lists: show the matching entries in blocks of PUB_BLOCK (in the current
-  // sort order). Below them, side by side: "Show more" (the next block; only while
-  // more than a block is hidden, else it would equal "Show all") and "Show all
-  // N publications" (whenever any are hidden). How many are shown is kept across
-  // sorting and filtering. The one place that
-  // decides which items are hidden, so sorting, filtering and expanding all agree.
+  // sort order). Below them, side by side: "Show more" (the next block) and "Show
+  // all N publications". Never hide fewer than PUB_MIN_HIDDEN: a short list (under
+  // 20) is shown whole, and "Show more" only appears if it would leave at least
+  // that many still hidden. How many are shown is kept across sorting and
+  // filtering. The one place that decides which items are hidden, so sorting,
+  // filtering and expanding all agree.
   const PUB_BLOCK = 15;
+  const PUB_MIN_HIDDEN = 5;
   // what "Show all N …" counts: the filtered category, or everything
   const PUB_NOUNS = { all: 'publications', research: 'research articles', review: 'reviews', methods: 'methods papers', preprint: 'preprints' };
 
@@ -351,7 +353,8 @@
     const filter = list.dataset.filter || 'all';
     const items = [...list.querySelectorAll('.pub-item')];
     const matching = items.filter((item) => filter === 'all' || item.dataset.type === filter);
-    const shown = Number(list.dataset.shown) || PUB_BLOCK;
+    let shown = Number(list.dataset.shown) || PUB_BLOCK;
+    if (matching.length - shown < PUB_MIN_HIDDEN) shown = matching.length;   // not worth hiding
     const remaining = matching.length - shown;
     items.forEach((item) => { item.hidden = true; });
     matching.forEach((item, index) => { item.hidden = index >= shown; });
@@ -359,7 +362,7 @@
     const more = list.parentElement.querySelector('.pub-more');
     if (more) {
       more.hidden = remaining <= 0;
-      more.querySelector('[data-more="block"]').hidden = remaining <= PUB_BLOCK;
+      more.querySelector('[data-more="block"]').hidden = remaining - PUB_BLOCK < PUB_MIN_HIDDEN;
       more.querySelector('[data-more="all"]').textContent = `Show all ${matching.length} ${PUB_NOUNS[filter] || PUB_NOUNS.all}`;
     }
     // section height changed: re-check which section is under the nav

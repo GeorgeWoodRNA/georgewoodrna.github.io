@@ -723,7 +723,7 @@ section {
   color: var(--moss);
 }
 
-/* "Show more" / "Show all" under a long list (only shown past 15 entries) */
+/* "Show more" / "Show all" under a long list (only shown from 20 entries) */
 .pub-more {
   display: flex;
   flex-wrap: wrap;
