@@ -148,7 +148,7 @@
           tags += '<span class="pub-tag tag-first">Thesis</span>';
         }
         if (preprintUrl && (status === 'published' || isAccepted || isInPress)) {
-          tags += `<a href="${preprintUrl}" target="_blank" class="pub-tag tag-preprint">Link to preprint</a>`;
+          tags += `<a href="${preprintUrl}" target="_blank" class="pub-tag tag-preprint">Associated preprint</a>`;
         }
       }
 
