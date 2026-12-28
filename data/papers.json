@@ -1,14 +1,14 @@
 [
   {
-    "doi": "10.1016/j.xpro.2026.105105",
+    "doi": null,
     "preprintDoi": null,
     "firstAuthor": false,
     "type": "methods",
-    "status": "published",
+    "status": "in_press",
     "title": "Protocol for the rapid isolation of mitochondrial ribosomes from cultured mammalian cells by bead capture",
     "authors": "Pedro Rebelo-Guiomar, <strong>George Wood</strong>, Betty Y. W. Chung, Ben F. Luisi",
     "journal": "STAR Protocols",
-    "year": 2026,
+    "year": "In press",
     "abstract": "Mitochondrial ribosomes are complex molecular machines, central to cellular respiration and other processes. Obtaining good quality mitoribosomes, close to their native state, is of crucial importance for biochemical and structural studies. Here, we present a protocol for the rapid isolation of mitoribosomes from cultured cells using poly-lysine coated magnetic beads. We describe extraction steps, suggest optimisation routes and show examples of expected results. This protocol has been applied to HEK293-type cells but is suitable for other cell lines."
   },
   {
